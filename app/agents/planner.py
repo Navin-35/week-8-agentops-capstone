@@ -2,7 +2,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 
 from app.config import GEMINI_API_KEY
 from app.state import AgentState
-
+from app.logger import logger
 
 llm = ChatGoogleGenerativeAI(
     model="gemini-2.5-flash",
@@ -50,7 +50,11 @@ Format:
 
         if cleaned:
             plan.append(cleaned)
-
+            
+    logger.info(
+    "Planner created %d tasks",
+    len(plan)
+    )
     return {
         "plan": plan
     }
